@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Building iOS apps without a Mac: a practical guide for Windows developers</title>
+<meta name="description" content="How to build, sign, test and publish an iOS app when your main computer runs Windows: what needs a Mac, what doesn't, and the cheapest way to get through each step.">
+<style>
+body{font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;max-width:760px;margin:40px auto;padding:0 20px;color:#1d1d1f}
+h1{font-size:2em;line-height:1.2}h2{margin-top:2em}
+img{max-width:100%;border-radius:8px;border:1px solid #ddd}
+code{background:#f2f2f2;padding:1px 5px;border-radius:4px}
+a{color:#0a66c2}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid #ddd;padding:8px;text-align:left;vertical-align:top}
+footer{margin-top:3em;font-size:.9em;color:#666}
+</style>
+</head>
+<body>
+
+<h1>Building iOS apps without a Mac</h1>
+<p>A practical guide for developers who work on Windows and need to ship an iPhone app: what actually requires a Mac, what doesn't, and how to keep the Mac part as short as possible.</p>
+
+<h2>What needs macOS and what doesn't</h2>
+<table>
+<tr><th>Step</th><th>Needs a Mac?</th><th>Notes</th></tr>
+<tr><td>Writing the app (Flutter, React Native, Unity, Godot, .NET MAUI)</td><td>No</td><td>All of these run on Windows.</td></tr>
+<tr><td>Apple Developer account, App Store Connect, app record</td><td>No</td><td>Done in the browser.</td></tr>
+<tr><td>Running in the iOS Simulator</td><td>Yes</td><td>The Simulator ships with Xcode.</td></tr>
+<tr><td>Building and signing the .ipa</td><td>Yes, or a cloud build service</td><td>Expo EAS, Codemagic and GitHub Actions run Xcode on their own Macs.</td></tr>
+<tr><td>Debugging an iOS-only crash</td><td>In practice, yes</td><td>Cloud builds only give you logs; Xcode gives you the debugger and the Organizer crash reports.</td></tr>
+<tr><td>Uploading to App Store Connect</td><td>Yes, or a cloud service</td><td>Since April 28, 2026 builds must come from Xcode 26 or later with the iOS 26 SDK.</td></tr>
+<tr><td>Testing on a real iPhone</td><td>Only for the upload</td><td>After TestFlight upload, any iPhone can install the build over the internet.</td></tr>
+</table>
+
+<h2>Your options for the Mac part</h2>
+<p><strong>Buy a Mac.</strong> Worth it if you build for iOS every week. In 2026 Apple raised prices: the 13-inch MacBook Air now starts at $1,299 in the US and the M6 Mac mini at $899.</p>
+<p><strong>Cloud build services.</strong> Good when the build simply works. Hard when it doesn't, because you can't open Xcode or the Simulator.</p>
+<p><strong>Rent a Mac for the days you need it.</strong> A full Mac you control remotely. For example, <a href="https://justmac.app/en/?utm_source=github_pages&amp;utm_medium=guide&amp;utm_campaign=ios-without-mac">JustMac.app</a> rents real Macs by the day or week and opens them in a browser tab, so nothing needs to be installed on Windows.</p>
+<p><img src="https://justmac.app/static/img/blog/build-ios-app-on-windows/1.jpg" alt="The macOS desktop of a rented MacBook Air open in a Chrome tab on Windows"></p>
+<p><strong>Hackintosh or a macOS VM on a PC.</strong> Not a long-term option any more. macOS Tahoe 26 is the last version for Intel, and macOS 27 runs only on Apple silicon. The macOS licence also only allows Apple hardware.</p>
+
+<h2>A short checklist before you sit down at a Mac</h2>
+<ol>
+<li>Apple Developer Program approved (99 USD a year; verification can take a few days).</li>
+<li>Bundle ID registered and the app name checked on the App Store.</li>
+<li>App icon at 1024×1024.</li>
+<li>All code pushed to Git.</li>
+</ol>
+<p>With that done, one day on a Mac is usually enough to get from clone to a TestFlight build.</p>
+
+<h2>The Mac part, step by step</h2>
+<ol>
+<li>Start the Xcode download from the App Store first. It's several gigabytes.</li>
+<li>Clone the project and install your toolchain (Flutter, Node, CocoaPods).</li>
+<li>Open the iOS project and run it in the Simulator. Fix iOS-only issues: missing <code>Info.plist</code> permission strings, layout under the notch, packages without iOS support.</li>
+<li>In Signing &amp; Capabilities turn on automatic signing and pick your team.</li>
+<li>Set the destination to Any iOS Device, then Product → Archive → Distribute App → App Store Connect.</li>
+<li>Add testers in TestFlight. Internal testers (up to 100) get the build right away; the first build for external testers (up to 10,000) goes through Beta App Review.</li>
+<li>Push everything back to Git before you leave the Mac.</li>
+</ol>
+<p><img src="https://justmac.app/static/img/blog/build-ios-app-on-windows/5.jpg" alt="Xcode Organizer with App Store Connect selected as the distribution method"></p>
+
+<h2>Longer guides</h2>
+<ul>
+<li><a href="https://justmac.app/en/blog/build-ios-app-on-windows">How to build and publish an iOS app from Windows, with screenshots of every step</a></li>
+<li><a href="https://justmac.app/en/blog/unity-ios-build-without-mac">Building a Unity game for iOS without owning a Mac</a></li>
+<li><a href="https://iosdev-notes.blogspot.com/2026/12/what-it-actually-costs-to-ship-ios-app.html">What it actually costs to ship an iOS app in 2027 if you don't own a Mac</a></li>
+</ul>
+
+<footer>Last updated December 2026. Corrections are welcome through GitHub issues.</footer>
+</body>
+</html>
